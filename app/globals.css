@@ -1,26 +1,131 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --color-accent: #d45d79;
+  --color-accent-dark: #c0392b;
+  --color-hero-red: #d11f26;
+  --color-rose-gold: #c9a087;
+  --color-beige: #dbc4ac;
+  --color-hero-cream: #faf8f5;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Hero section */
+.hero-section {
+  background-color: var(--color-hero-cream);
+}
+
+.hero-leaf-outline {
+  color: #ebe6df;
+  opacity: 0.9;
+}
+
+.hero-bg-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-bg-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-model-frame {
+  position: absolute;
+  top: 14rem;
+  bottom: 2rem;
+  left: 50%;
+  z-index: 20;
+  width: min(82vw, 360px);
+  max-width: 480px;
+  overflow: hidden;
+  background-color: var(--color-beige);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+  transform: translateX(-50%);
+}
+
+@media (min-width: 640px) {
+  .hero-model-frame {
+    top: 13rem;
+    bottom: 2.25rem;
+    width: min(72vw, 400px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (min-width: 1024px) {
+  .hero-model-frame {
+    top: 2.5rem;
+    bottom: 2.5rem;
+    left: 58%;
+    width: min(38vw, 460px);
+    max-width: 480px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-model-frame {
+    left: 57%;
+    width: 480px;
+  }
+}
+
+.hero-model-frame .hero-swiper,
+.hero-model-frame .hero-swiper .swiper-slide,
+.hero-model-frame .hero-slide-inner {
+  height: 100%;
+  width: 100%;
+}
+
+.hero-nav {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  z-index: 30;
+  display: none;
+  transform: translateY(-50%);
+  flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+  .hero-nav {
+    display: flex;
+    right: 1.5rem;
+  }
+}
+
+.hero-slider-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  color: #333;
+  transition: background-color 0.2s ease;
+}
+
+.hero-slider-btn:hover {
+  background: #f9f9f9;
+}
+
+.hero-slider-btn + .hero-slider-btn {
+  border-top: none;
+}
+
+.hero-swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-swiper .swiper-slide {
+  height: auto;
 }
